@@ -1,4 +1,4 @@
-import { parseDocument, isSeq, isMap, stringify } from './yaml.mjs';
+import { Document, parseDocument, isSeq, isMap } from './yaml.mjs';
 
 function check(test, message) {
   if (!test) throw new Error(message);
@@ -147,13 +147,23 @@ export function merge(base, profile) {
   const { text } = base;
   const newline = text.includes('\r\n') ? '\r\n' : '\n';
   function insertion(seq, values) {
+    const doc = new Document(values);
+    for (const field of ['dns', 'allowed-ips']) {
+      const list = doc.getIn([0, field]);
+      if (!isSeq(list)) continue;
+      list.flow = true;
+      for (const item of list.items) item.type = 'QUOTE_SINGLE';
+    }
+    const options = { lineWidth: 0, flowCollectionPadding: false };
     if (seq.flow) {
       const pos = seq.items.at(-1)?.range[1] ?? seq.range[0] + 1;
-      return [pos, (seq.items.length ? ', ' : '') + values.map(v => JSON.stringify(v)).join(', ')];
+      doc.contents.flow = true;
+      const items = doc.toString(options).trimEnd().slice(1, -1);
+      return [pos, (seq.items.length ? ', ' : '') + items];
     }
     const pos = seq.range[1];
     const indent = ' '.repeat(seq.range[0] - text.lastIndexOf('\n', seq.range[0]) - 1);
-    const lines = stringify(values, { lineWidth: 0 }).trimEnd().split('\n');
+    const lines = doc.toString(options).trimEnd().split('\n');
     return [pos, (text[pos - 1] === '\n' ? '' : newline) + lines.map(l => indent + l).join(newline) + newline];
   }
   const edits = [insertion(base.proxies, [{ name, ...profile.proxy }])];
