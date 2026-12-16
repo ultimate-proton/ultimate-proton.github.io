@@ -12,6 +12,7 @@
   font-display: swap;
 }
 :root {
+  color-scheme: light dark;
   --accent: #6534eb;
   --muted: #69647f;
   --border: #e7e3f4;
@@ -43,7 +44,7 @@ header, .actions, ol, li, a, button, footer, .exports, .choose, label {
   gap: .55rem;
 }
 header, .actions { justify-content: space-between }
-header { padding: clamp(1rem,3vh,2rem) 5% }
+header { padding: clamp(1rem,3vh,2rem) 5%; justify-content: flex-end }
 a, button {
   font: inherit;
   font-weight: 700;
@@ -57,10 +58,13 @@ a, button {
 button { justify-content: center; padding: 0; border: 0; background: none }
 button:hover, a:hover { color: #4515bc }
 :focus-visible { outline: 3px solid #986bff; outline-offset: 4px }
-.brand { gap: .27em; font-weight: 800; font-size: clamp(1.05rem,3vw,1.35rem); letter-spacing: -.045em; color: inherit }
+.brand { margin-right: auto; gap: .27em; font-weight: 800; font-size: clamp(1.05rem,3vw,1.35rem); letter-spacing: -.045em; color: inherit }
 .brand span, li[aria-current], li.done { color: var(--accent) }
-.github { color: #352e51; padding: 0 .95rem; border: 1px solid #dfd9f3; border-radius: 2rem; background: #ffffff94 }
-.github:hover { background: white }
+.github, .theme { color: #352e51; border: 1px solid #dfd9f3; border-radius: 2rem; background: #ffffff94 }
+.github { padding: 0 .95rem }
+.theme { flex: 0 0 2.75rem }
+.github:hover, .theme:hover { background: white }
+.sun { display: none }
 svg { width: 1.24rem; height: 1.24rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 main { width: min(43rem,92%); margin: auto; padding: 1rem 0 clamp(2rem,7vh,5rem) }
 ol { list-style: none; margin: 0 auto 2rem; max-width: 41rem; padding: 0; gap: .75rem }
@@ -151,6 +155,45 @@ textarea[readonly] { height: 16rem }
 .exports { margin-top: 1.5rem; gap: .8rem }
 .exports button { flex: 1; min-height: 3.15rem; padding: 0 .4rem }
 button:last-child:not(.primary) { margin: .9rem auto 0 }
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #c1a8ff;
+  --muted: #bbb6d2;
+  --border: #39344e;
+  color: #f5f2ff;
+  background: #11101c;
+}
+:where([data-theme="dark"]) {
+  & body {
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 0 90%, #302053, transparent 48%),
+      radial-gradient(ellipse at 100% 30%, #271e45, transparent 48%),
+      linear-gradient(160deg, #11101c 12%, #151324 70%, #1d1935);
+  }
+  & body::before { opacity: .13 }
+  & .moon { display: none }
+  & .sun { display: block }
+  & .github, & .theme, & li span { color: #e6dfff; background: #252139; border-color: #494064 }
+  & .github:hover, & .theme:hover { background: #393057 }
+  & a:hover, & button:hover { color: #f4edff }
+  & li + li::before, & label::before, & label::after { background: #514968 }
+  & li[aria-current] span, & .done span { background: #7442e8; color: white; border: 0 }
+  & li[aria-current] span { box-shadow: 0 0 0 5px #a37aff26 }
+  & section { background: #1d1b2e; box-shadow: 0 1.5rem 5rem #07051155 }
+  & .drop { background: #252039; border-color: #8364c5 }
+  & .drop:hover, & .drag { background: #30264a; border-color: #bd9cff }
+  & .choose, & .exports button:not(.primary) { background: #403063; color: #e2d5ff }
+  & textarea { background: #141322; border-color: #5c5379 }
+  & textarea::placeholder { color: #a7a0bf }
+  & [role=status] { color: #75e3bd }
+  & .error { color: #ff9db7 }
+  & :focus-visible { outline-color: #c4aaff }
+}
+@media (max-width: 22rem) {
+  header { gap: .3rem; padding-inline: 3% }
+}
 @media (max-width: 44rem) {
   main { padding-top: 1.5rem }
   ol { gap: 0; margin-bottom: 1.5rem; align-items: flex-start }
