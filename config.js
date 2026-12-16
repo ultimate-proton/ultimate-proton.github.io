@@ -142,8 +142,8 @@ function automaticMembers({ group, proxies, members }) {
 }
 
 export function merge(base, profile) {
-  let name = 'Proton VPN';
-  for (let n = 2; base.names.has(name); n++) name = `Proton VPN ${n}`;
+  let name = 'ProtonVPN';
+  for (let n = 2; base.names.has(name); n++) name = `ProtonVPN ${n}`;
   const { text } = base;
   const newline = text.includes('\r\n') ? '\r\n' : '\n';
   function insertion(seq, values) {

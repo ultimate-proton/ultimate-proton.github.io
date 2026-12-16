@@ -7,7 +7,7 @@ const text = el('text');
 const output = el('output');
 const steps = [...document.querySelectorAll('li')];
 const devices = { Computer: '💻 Компьютер', Mobile: '📱 Телефон', Router: '🏡 Роутер' };
-const titles = ['Ультимативный конфиг', 'Конфиг Proton VPN', 'Конфиг готов'];
+const titles = ['Ультимативный конфиг', 'Конфиг ProtonVPN', 'Конфиг готов'];
 const prompts = [el('subtitle').textContent,
   'Выберите файл WireGuard или AmneziaWG для группы AI.'];
 let step = 0;
@@ -123,7 +123,7 @@ el('next').onclick = () => {
   if (!base) return message('Сначала выберите корректный файл Ultimate.', true);
   if (!step) return show(1);
   if (!profile) {
-    if (!text.value.trim()) message('Выберите файл или вставьте конфиг Proton VPN.', true);
+    if (!text.value.trim()) message('Выберите файл или вставьте конфиг ProtonVPN.', true);
     return text.focus();
   }
   try {
