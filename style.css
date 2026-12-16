@@ -58,7 +58,6 @@ button { justify-content: center; padding: 0; border: 0; background: none }
 button:hover, a:hover { color: #4515bc }
 :focus-visible { outline: 3px solid #986bff; outline-offset: 4px }
 .brand { gap: .27em; font-weight: 800; font-size: clamp(1.05rem,3vw,1.35rem); letter-spacing: -.045em; color: inherit }
-.brand img { margin-right: .18em; width: 1.7em; height: auto }
 .brand span, li[aria-current], li.done { color: var(--accent) }
 .github { color: #352e51; padding: 0 .95rem; border: 1px solid #dfd9f3; border-radius: 2rem; background: #ffffff94 }
 .github:hover { background: white }
