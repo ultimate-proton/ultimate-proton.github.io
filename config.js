@@ -104,7 +104,7 @@ export function proton(text) {
   const proxy = {
     type: 'wireguard', server: endpoint[1] || endpoint[2], port: number(endpoint[3], 1),
     'private-key': key(i.privatekey, 'PrivateKey'), 'public-key': key(p.publickey, 'PublicKey'),
-    udp: true, mtu: 1380
+    udp: true, mtu: number(i.mtu ?? 1380, 1)
   };
   check(i.address, 'В секции [Interface] нужен Address.');
   for (const address of i.address.split(/\s*,\s*/)) {
