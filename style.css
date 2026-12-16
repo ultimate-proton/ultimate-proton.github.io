@@ -196,8 +196,8 @@ textarea[readonly] { height: 16rem }
 }
 @media (max-width: 44rem) {
   main { padding-top: 1.5rem }
-  ol { gap: 0; margin-bottom: 1.5rem; align-items: flex-start }
-  li { flex: 1; flex-direction: column; font-size: .79rem; position: relative; white-space: normal; text-align: center; text-wrap: balance }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: 1.5rem; align-items: start }
+  li { flex-direction: column; font-size: .79rem; position: relative; white-space: normal; text-align: center; text-wrap: balance }
   li + li::before { position: absolute; width: calc(100% - 3.5rem); right: calc(50% + 1.75rem); top: 1rem }
   section { border-radius: 1.3rem; padding: 1.65rem 1rem 1.2rem }
   p { font-size: .89rem; margin-bottom: 1.3rem }
