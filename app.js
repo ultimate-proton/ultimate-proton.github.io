@@ -6,6 +6,7 @@ const drop = el('drop');
 const text = el('text');
 const output = el('output');
 const steps = [...document.querySelectorAll('li')];
+const devices = { Computer: '💻 Компьютер', Mobile: '📱 Телефон', Router: '🏡 Роутер' };
 const titles = ['Ультимативный конфиг', 'Конфиг Proton VPN', 'Конфиг готов'];
 const prompts = [el('subtitle').textContent,
   'Выберите файл WireGuard или AmneziaWG для группы AI.'];
@@ -25,7 +26,7 @@ function refresh() {
   el('prompt').textContent = filenames[step] || 'Перетащите файл сюда';
   el('formats').textContent = step ? 'CONF, WG или TXT' : 'YAML, YML или TXT';
   el('choose').textContent = filenames[step] ? 'Заменить файл' : 'Выбрать файл';
-  message(config ? `Тип конфига: ${config.type}` : '');
+  message(config ? `Тип конфига: ${devices[config.type] ?? config.type}` : '');
 }
 
 function show(index) {
@@ -38,7 +39,7 @@ function show(index) {
     item.firstElementChild.textContent = n < step ? '✓' : n + 1;
   });
   el('title').textContent = titles[step];
-  el('subtitle').textContent = prompts[step] ?? `${result.name} (${profile.type}) добавлен в группу AI · ${base.type}`;
+  el('subtitle').textContent = prompts[step] ?? `${result.name} (${profile.type}) добавлен в группу AI · ${devices[base.type]}`;
   el('editor').hidden = step === 2;
   el('result').hidden = step !== 2;
   el('manual').hidden = el('back').hidden = step !== 1;
