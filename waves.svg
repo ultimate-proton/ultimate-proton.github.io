@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 650" preserveAspectRatio="none">
+  <defs>
+    <path id="line" d="M-20 240C310 280 350 700 810 470S1210 70 1500 70"/>
+    <g id="band">
+      <use href="#line"/><use href="#line" y="12"/><use href="#line" y="24"/><use href="#line" y="36"/><use href="#line" y="48"/>
+    </g>
+  </defs>
+  <g stroke="white" fill="none" opacity=".53">
+    <use href="#band"/><use href="#band" y="60"/><use href="#band" y="120"/><use href="#band" y="180"/><use href="#band" y="240"/>
+  </g>
+</svg>

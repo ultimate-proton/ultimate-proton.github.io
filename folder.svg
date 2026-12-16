@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="front" x1="0" x2=".8" y2="1">
+      <stop stop-color="#bea8ff"/><stop offset=".48" stop-color="#946bff"/><stop offset="1" stop-color="#6631ef"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d0bcff"/></linearGradient>
+    <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <ellipse cx="81" cy="104" rx="49" ry="5" filter="url(#blur)" fill="#6c2ffc" opacity=".26"/>
+  <g transform="rotate(-6 80 65)">
+    <path d="M28 89V34q0-9 9-9h24q5 0 9 5l6 7h44q9 0 9 9v43q0 10-10 10H38q-10 0-10-10" fill="#6131dc"/>
+    <rect x="46" y="19" width="68" height="71" rx="7" fill="#bdadff" transform="rotate(-7 80 50)"/>
+    <rect x="51" y="16" width="66" height="72" rx="7" fill="url(#paper)" stroke="#dcd1ff" transform="rotate(10 80 50)"/>
+    <path d="m63 28 31 5m-32 3 19 3" stroke="#c3aaff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M31 90 23 54q-2-9 8-9h96q10 0 8 10l-6 35q-2 10-12 10H43q-10 0-12-10" fill="url(#front)" stroke="#b99bff"/>
+    <path d="M80 84V60M69 71l11-11 11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path fill="#9468ff" d="m18 16 2.5 7L28 26l-7.5 2.5L18 36l-2.5-7.5L8 26l7.5-3zm120 0 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  <circle cx="149" cy="66" r="3" fill="#c6aaff"/><circle cx="16" cy="81" r="2" fill="#ae86ff"/>
+</svg>

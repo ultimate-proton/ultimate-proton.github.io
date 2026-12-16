@@ -1,0 +1,172 @@
+@font-face {
+  font-family: Manrope;
+  src: url(manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(manrope-cyrillic-wght-normal.woff2);
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --accent: #6534eb;
+  --muted: #69647f;
+  --border: #e7e3f4;
+  font: 500 100%/1.5 Manrope, sans-serif;
+  color: #221942;
+}
+* { box-sizing: border-box }
+[hidden], .icons { display:none }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 0 90%, #dccfff 0%, transparent 46%),
+    radial-gradient(ellipse at 100% 30%, #eae1ff, transparent 48%),
+    linear-gradient(160deg,#fcfbff 12%,#f6f3ff 70%,#e0dbff);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url(waves.svg) center bottom / 100% 75% no-repeat;
+  z-index: -1;
+}
+header, .actions, ol, li, a, button, footer, .exports, .choose, label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+header, .actions { justify-content: space-between }
+header { padding: clamp(1rem,3vh,2rem) 5% }
+a, button {
+  font: inherit;
+  font-weight: 700;
+  font-size: .92rem;
+  text-decoration: none;
+  color: var(--accent);
+  min-height: 2.75rem;
+  cursor: pointer;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+button { justify-content: center; padding: 0; border: 0; background: none }
+button:hover, a:hover { color: #4515bc }
+:focus-visible { outline: 3px solid #986bff; outline-offset: 4px }
+.brand { gap: .27em; font-weight: 800; font-size: clamp(1.05rem,3vw,1.35rem); letter-spacing: -.045em; color: inherit }
+.brand img { margin-right: .18em; width: 1.7em; height: auto }
+.brand span, li[aria-current], li.done { color: var(--accent) }
+.github { color: #352e51; padding: 0 .95rem; border: 1px solid #dfd9f3; border-radius: 2rem; background: #ffffff94 }
+.github:hover { background: white }
+svg { width: 1.24rem; height: 1.24rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+main { width: min(43rem,92%); margin: auto; padding: 1rem 0 clamp(2rem,7vh,5rem) }
+ol { list-style: none; margin: 0 auto 2rem; max-width: 41rem; padding: 0; gap: .75rem }
+li { font-size: .94rem; font-weight: 700; color: var(--muted); white-space: nowrap }
+li + li { flex: 1 0 auto }
+li + li::before, label::before, label::after { content: ""; height: 1px; background: #d7ceec; flex: 1 }
+li span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #dcd5ed;
+  font-size: .875rem;
+}
+li[aria-current] span, .done span { background: var(--accent); color: #fff; border: none }
+li[aria-current] span { box-shadow: 0 0 0 5px #6935ff16 }
+section {
+  padding: clamp(1.3rem,5vw,2.6rem);
+  padding-bottom: 2rem;
+  background: #fff;
+  border-radius: 1.75rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 1.5rem 5rem #46239f13, 0 3px 12px #36196d06;
+  text-align: center;
+}
+h1 { margin: 0; font-size: clamp(1.45rem,4vw,2.05rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.25; outline: none }
+p { margin: .65rem 0 1.8rem; color: var(--muted); font-size: .96rem }
+.drop {
+  width: 100%;
+  flex-direction: column;
+  min-height: 17rem;
+  background: #faf8ff;
+  border: 2px dashed #c9b5ff;
+  border-radius: 1.15rem;
+  padding: 1.35rem 1rem 1.6rem;
+  gap: .26rem;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.drop:hover, .drag { background: #f3edff; border-color: #926bff }
+.drop strong { font-size: 1.13rem; max-width: 100% }
+.drop span:first-of-type, label, footer { font-size: .86rem; color: var(--muted); font-weight: 600 }
+.choose, .exports button, .primary {
+  justify-content: center;
+  color: var(--accent);
+  background: #eee8ff;
+  border-radius: .85rem;
+  padding: 0 1.45rem;
+  min-height: 2.85rem;
+}
+.choose { margin-top: .8rem }
+.actions { margin-top: 1.8rem }
+.actions a { font-size: .88rem; gap: .25rem }
+.actions a svg { width: 1rem }
+.actions button:first-of-type svg { transform: rotate(180deg) }
+.primary, .exports .primary {
+  min-height: 3.15rem;
+  background: linear-gradient(105deg,#794cff,#6027ec);
+  box-shadow: 0 5px 12px #693eff29;
+  color: white;
+  font-size: 1rem;
+  gap: .8rem;
+}
+.primary:hover, .exports button:hover { filter: brightness(.94) }
+footer { justify-content: center; margin: 1.55rem auto 0; font-size: .82rem; text-align: center }
+footer svg { color: var(--accent); width: 1.1rem }
+[role=status] { margin: 1rem 0 0; font-size: .9rem; font-weight: 700; color: #117055 }
+[role=status]:empty { display: none }
+.error { color: #ac2547 }
+.compact { min-height: 6rem; padding: 1rem }
+.compact img { display: none }
+label { margin: 1rem 0 }
+textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  height: 9rem;
+  padding: 1rem;
+  font: .9rem/1.55 Consolas, monospace;
+  color: inherit;
+  background: #fcfbff;
+  border: 1px solid #d1c7ec;
+  border-radius: .9rem;
+}
+textarea[readonly] { height: 16rem }
+.exports { margin-top: 1.5rem; gap: .8rem }
+.exports button { flex: 1; min-height: 3.15rem; padding: 0 .4rem }
+button:last-child:not(.primary) { margin: .9rem auto 0 }
+@media (max-width: 44rem) {
+  main { padding-top: 1.5rem }
+  ol { gap: 0; margin-bottom: 1.5rem; align-items: flex-start }
+  li { flex: 1; flex-direction: column; font-size: .79rem; position: relative; white-space: normal; text-align: center; text-wrap: balance }
+  li + li::before { position: absolute; width: calc(100% - 3.5rem); right: calc(50% + 1.75rem); top: 1rem }
+  section { border-radius: 1.3rem; padding: 1.65rem 1rem 1.2rem }
+  p { font-size: .89rem; margin-bottom: 1.3rem }
+  .actions { margin-top: 1.3rem }
+  .actions a, footer { font-size: .76rem }
+  .primary { padding: 0 1rem; gap: .4rem }
+  .drop { min-height: 0 }
+  .drop strong { font-size: 1rem }
+  .github { padding: 0 .7rem; font-size: .8rem }
+  .exports { flex-direction: column; align-items: stretch }
+}
+@media (prefers-reduced-motion: reduce) {
+  a, button { transition: none }
+}
