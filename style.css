@@ -64,7 +64,7 @@ button:hover, a:hover { color: #4515bc }
 .github { padding: 0 .95rem }
 .theme { flex: 0 0 2.75rem }
 .github:hover, .theme:hover { background: white }
-.sun { display: none }
+.moon { display: none }
 svg { width: 1.24rem; height: 1.24rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 main { width: min(43rem,92%); margin: auto; padding: 1rem 0 clamp(2rem,7vh,5rem) }
 ol { list-style: none; margin: 0 auto 2rem; max-width: 41rem; padding: 0; gap: .75rem }
@@ -173,8 +173,8 @@ textarea[readonly] { height: 16rem }
       linear-gradient(160deg, #11101c 12%, #151324 70%, #1d1935);
   }
   & body::before { opacity: .13 }
-  & .moon { display: none }
-  & .sun { display: block }
+  & .sun { display: none }
+  & .moon { display: block }
   & .github, & .theme, & li span { color: #e6dfff; background: #252139; border-color: #494064 }
   & .github:hover, & .theme:hover { background: #393057 }
   & a:hover, & button:hover { color: #f4edff }
