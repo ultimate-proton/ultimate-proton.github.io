@@ -103,7 +103,8 @@ export function proton(text) {
   check(endpoint, 'Укажите Endpoint в формате сервер:порт.');
   const proxy = {
     type: 'wireguard', server: endpoint[1] || endpoint[2], port: number(endpoint[3], 1),
-    'private-key': key(i.privatekey, 'PrivateKey'), 'public-key': key(p.publickey, 'PublicKey'), udp: true
+    'private-key': key(i.privatekey, 'PrivateKey'), 'public-key': key(p.publickey, 'PublicKey'),
+    udp: true, mtu: 1380
   };
   check(i.address, 'В секции [Interface] нужен Address.');
   for (const address of i.address.split(/\s*,\s*/)) {
@@ -117,7 +118,6 @@ export function proton(text) {
     check(valid, 'Проверьте IP в Address.');
     proxy[ipv6 ? 'ipv6' : 'ip'] = ip;
   }
-  if (i.mtu) proxy.mtu = number(i.mtu, 1);
   if (i.dns) {
     proxy.dns = i.dns.split(/\s*,\s*/);
     proxy['remote-dns-resolve'] = true;
