@@ -153,8 +153,8 @@ textarea {
 }
 textarea[readonly] { height: 16rem }
 .exports { margin-top: 1.5rem; gap: .8rem }
-.exports button { flex: 1; min-height: 3.15rem; padding: 0 .4rem }
-button:last-child:not(.primary) { margin: .9rem auto 0 }
+.exports button { flex: 1; min-height: 3.15rem; padding: 0 .4rem; font-size: 1rem; gap: .8rem }
+.reset { margin: .9rem auto 0 }
 :root[data-theme="light"] { color-scheme: light }
 :root[data-theme="dark"] {
   color-scheme: dark;
