@@ -17,7 +17,7 @@ const prompts = [el('subtitle').textContent,
     'Выберите файл WireGuard или AmneziaWG для группы AI.'];
 if (custom) {
   titles.splice(2, 0, 'Выбор групп');
-  prompts.push('Куда добавить ProtonVPN? Справа — количество серверов до и после добавления.');
+  prompts.push('Выберите группы для ProtonVPN. Количество серверов обновится при выборе.');
 }
 let step = 0;
 let revision = 0;
@@ -40,6 +40,9 @@ function refresh() {
 }
 
 function updateSelection() {
+  el('list').querySelectorAll('.group-count').forEach((counter, index) => {
+    counter.textContent = base.groups[index].count + Number(selection.has(index));
+  });
   const available = base.groups.filter(group => !group.blocked).length;
   el('total').textContent = `Выбрано: ${selection.size} из ${base.groups.length}`;
   el('all').textContent = selection.size === available ? 'Снять выбор' : 'Выбрать все';
@@ -78,11 +81,10 @@ function renderGroups() {
     } else if (icon && icon.length <= 8 && !icon.includes('/')) {
       title.textContent = `${icon} ${group.name}`;
     }
+    if (group.external) title.append(' *');
+    if (group.blocked) title.append(' · исключён фильтром');
     const count = document.createElement('span');
     count.className = 'group-count';
-    const suffix = group.external ? ' + ?' : '';
-    count.textContent = group.blocked ? `${group.count}${suffix} · исключён фильтром` :
-      `${group.count}${suffix} → ${group.count + 1}${suffix}`;
     row.append(title, count);
     return row;
   });
