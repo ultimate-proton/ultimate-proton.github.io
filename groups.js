@@ -78,9 +78,15 @@ export function readGroups(text, filename) {
   }
   const providers = data['proxy-providers'] ?? {};
   const name = proxyName(names);
+  const visible = [];
+  groups.forEach((group, sourceIndex) => {
+    if (group.hidden === true) return;
+    visible.push({ sourceIndex, ...describe(group, proxies, providers, name) });
+  });
+  if (!visible.length) throw new Error('В конфиге нет видимых групп прокси.');
   return {
     doc, name, data, type: filename.replace(/\.(ya?ml|txt)$/i, '') || 'config',
-    groups: groups.map(group => describe(group, proxies, providers, name))
+    groups: visible
   };
 }
 
@@ -93,8 +99,10 @@ export function mergeGroups(base, profile, selection) {
   if (!isSeq(doc.get('proxies'))) doc.set('proxies', doc.createNode(data.proxies ?? []));
   doc.get('proxies').add(proxy);
   const nodes = doc.get('proxy-groups').items;
-  groups.forEach((group, index) => {
-    const chosen = selection.has(index);
+  const selectedIndices = new Set([...selection].map(i => groups[i].sourceIndex));
+  groups.forEach(group => {
+    const index = group.sourceIndex;
+    const chosen = selectedIndices.has(index);
     if (!chosen && !group.autoMatch) return;
     const settings = group.settings;
     if (!isMap(nodes[index])) nodes[index] = doc.createNode(settings);
@@ -128,7 +136,7 @@ export function mergeGroups(base, profile, selection) {
   const output = doc.toString({ lineWidth: 0, flowCollectionPadding: false });
   const result = readYaml(output).data;
   if (result.proxies.at(-1)?.name !== name ||
-      result['proxy-groups'].some((g, i) => Boolean(g.proxies?.includes(name)) !== selection.has(i))) {
+      result['proxy-groups'].some((g, i) => Boolean(g.proxies?.includes(name)) !== selectedIndices.has(i))) {
     throw new Error('Не удалось обновить выбранные группы. Проверьте ссылки и имена в YAML.');
   }
   return { name, output };
