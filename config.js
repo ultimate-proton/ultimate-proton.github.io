@@ -141,19 +141,28 @@ function automaticMembers({ group, proxies, members }) {
     .sort();
 }
 
-export function merge(base, profile) {
+export function proxyName(names) {
   let name = 'ProtonVPN';
-  for (let n = 2; base.names.has(name); n++) name = `ProtonVPN ${n}`;
+  for (let n = 2; names.has(name); n++) name = `ProtonVPN ${n}`;
+  return name;
+}
+
+export function formatLists(proxy) {
+  for (const field of ['dns', 'allowed-ips']) {
+    const list = proxy.get(field);
+    if (!isSeq(list)) continue;
+    list.flow = true;
+    for (const item of list.items) item.type = 'QUOTE_SINGLE';
+  }
+}
+
+export function merge(base, profile) {
+  const name = proxyName(base.names);
   const { text } = base;
   const newline = text.includes('\r\n') ? '\r\n' : '\n';
   function insertion(seq, values) {
     const doc = new Document(values);
-    for (const field of ['dns', 'allowed-ips']) {
-      const list = doc.getIn([0, field]);
-      if (!isSeq(list)) continue;
-      list.flow = true;
-      for (const item of list.items) item.type = 'QUOTE_SINGLE';
-    }
+    if (seq === base.proxies) formatLists(doc.contents.items[0]);
     const options = { lineWidth: 0, flowCollectionPadding: false };
     if (seq.flow) {
       const pos = seq.items.at(-1)?.range[1] ?? seq.range[0] + 1;

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Редактор YAML — Ultimate Proton</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="/">Ultimate <span>Proton</span></a>
+    <button class="theme" type="button" aria-label="Тёмная тема" hidden>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <a class="github" href="https://github.com/ultimate-proton/ultimate-proton.github.io" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>GitHub
+    </a>
+  </header>
+  <main>
+    <ol class="four-steps" aria-label="Шаги настройки">
+      <li aria-current="step"><span>1</span>YAML</li>
+      <li><span>2</span>ProtonVPN</li>
+      <li><span>3</span>Группы</li>
+      <li><span>4</span>Результат</li>
+    </ol>
+    <section aria-labelledby="title">
+      <h1 id="title" tabindex="-1">Редактор YAML</h1>
+      <p id="subtitle">Выберите YAML-конфиг Clash или Mihomo с группами прокси.</p>
+      <noscript>Для обработки файлов включите JavaScript.</noscript>
+      <div id="editor">
+        <input hidden type="file" id="file" accept=".yaml,.yml,.txt">
+        <button class="drop" id="drop" type="button">
+          <img src="folder.svg" alt="" width="144" height="108">
+          <strong id="prompt">Перетащите файл сюда</strong>
+          <span id="formats">YAML, YML или TXT</span>
+          <span class="choose" id="choose">Выбрать файл</span>
+        </button>
+        <div id="manual" hidden>
+          <label for="text">или вставьте текст конфига</label>
+          <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="[Interface]&#10;PrivateKey = …&#10;Address = …"></textarea>
+        </div>
+        <div id="groups" hidden>
+          <div class="group-tools">
+            <span id="total" aria-live="polite"></span>
+            <button id="all">Выбрать все</button>
+          </div>
+          <div class="group-list" id="list" role="group" aria-labelledby="title"></div>
+          <p class="note" id="external" hidden>«+ ?» — серверы из подписок. Их количество станет известно после загрузки в клиенте.</p>
+        </div>
+        <p role="status" id="status"></p>
+        <div class="actions">
+          <a id="source" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>На главную</a>
+          <button id="back" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Назад</button>
+          <button class="primary" id="next"><span>Дальше</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="result" hidden>
+        <textarea readonly aria-label="Готовый YAML" spellcheck="false" id="output" wrap="off"></textarea>
+        <div class="exports">
+          <button class="primary" id="save"><svg aria-hidden="true"><use href="#download"/></svg>Скачать</button>
+          <button id="copyBtn"><svg aria-hidden="true"><use href="#copy"/></svg>Скопировать</button>
+        </div>
+        <p role="status" id="feedback"></p>
+        <div class="actions">
+          <button id="revise">Изменить группы</button>
+          <button id="reset">Начать заново</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.7-5"/></svg>
+      Файлы обрабатываются только в вашем браузере
+    </footer>
+  </main>
+</body>
+</html>
